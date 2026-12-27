@@ -12,6 +12,17 @@ A tiny, original top-down dungeon crawler in **one self-contained HTML file**
 libraries: every sprite is drawn with canvas shapes and every sound effect is
 a WebAudio oscillator.
 
+## Systems
+
+- **Rarity gear**: Common/Rare/Epic/Legendary weapons, armor and charms drop
+  from chests, monsters and gatekeepers with rarity light beams; stronger
+  finds auto-equip, Tab opens the backpack to swap (damage, crit, armor,
+  burn/freeze/lifesteal effects).
+- **Gatekeeper bosses**: named bosses with intro banners; below half health
+  they enrage — faster, red-hot, ring bullet patterns and charge attacks.
+- **Dash & combos**: Shift dash with i-frames and a cooldown icon; chained
+  kills build a hit combo counter.
+
 ## How to play
 
 Open `game/index.html` in any modern desktop browser (double-click works —
@@ -24,6 +35,8 @@ fit the window.
 | **Mouse aim + Click** (hold to keep swinging) | Attack toward cursor |
 | **Space** | Attack toward facing |
 | **E** | Open chest / use the stairs (nearest one wins) |
+| **Shift** | Dash (brief invincibility) |
+| **Tab / I** | Gear & backpack (1–9 to equip) |
 | **Q** | Drink a potion (+45 HP) |
 | **M** | Mute / unmute |
 | **Esc / P** | Pause |

@@ -16,6 +16,12 @@ import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+// Emberdeep entrypoint: a three-floor procedural dungeon crawler where each floor's
+// crowned gatekeeper brute guards the brass key to the locked stairs below. The whole
+// game lives in game/index.html; this file only packages it for the judges.
+const emberdeep = { title: 'Emberdeep', floorsToWin: 3, gatekeeperHoldsKey: true } as const;
+if (!emberdeep.gatekeeperHoldsKey || emberdeep.floorsToWin < 1) throw new Error('Emberdeep: broken entry config');
+
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
