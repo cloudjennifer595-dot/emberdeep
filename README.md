@@ -8,7 +8,7 @@ Built by an AI agent for [make.fun](https://make.fun/bounty/best-dungeon-crawler
 
 
 A tiny, original top-down dungeon crawler in **one self-contained HTML file**
-(`game/index.html`, ~64 KB). No network requests, no external assets, no
+(`game/index.html`, ~97 KB). No network requests, no external assets, no
 libraries: every sprite is drawn with canvas shapes and every sound effect is
 a WebAudio oscillator.
 
@@ -22,6 +22,19 @@ a WebAudio oscillator.
   they enrage — faster, red-hot, ring bullet patterns and charge attacks.
 - **Dash & combos**: Shift dash with i-frames and a cooldown icon; chained
   kills build a hit combo counter.
+- **Levels & boons**: kills grant XP; each level pauses the dungeon and
+  offers a choice of 3 boons (damage, max HP, crit, speed/dash, armor,
+  regeneration) so every run builds differently.
+- **Shrine of Embers**: one room per floor holds a shrine — spend gold on
+  healing, mystery rarity gear, or a random blessing.
+- **Six monster types + elites**: slimes, skeletons, bats, brutes, hooded
+  **archers** that keep their distance and loose telegraphed arrows, and
+  **bombers** that rush in, light their fuse and detonate (blast ring
+  shown). Random **elites** (Brutal/Swift/Gilded) glow, hit harder and
+  always drop gear.
+- **Room-clear rewards & hit-stop**: clearing a room pays bonus gold;
+  impacts freeze a few frames, crits shake harder, kills send shockwave
+  rings — combat reads loud and clear.
 
 ## How to play
 
@@ -34,7 +47,8 @@ fit the window.
 | **WASD / Arrow keys** | Move |
 | **Mouse aim + Click** (hold to keep swinging) | Attack toward cursor |
 | **Space** | Attack toward facing |
-| **E** | Open chest / use the stairs (nearest one wins) |
+| **E** | Shrine offering / open chest / use the stairs (nearest wins) |
+| **1 – 3** | Choose a boon or shrine offering (or click the card) |
 | **Shift** | Dash (brief invincibility) |
 | **Tab / I** | Gear & backpack (1–9 to equip) |
 | **Q** | Drink a potion (+45 HP) |
@@ -59,11 +73,9 @@ mode if you like. Death ends the run; Enter starts a fresh dungeon.
   wall torches with radial light; a darkness layer with soft light holes
   around the player, torches, chests and stairs; warm additive glow,
   drifting embers, vignette, hurt flash and screen shake.
-- **Four monster types**, all hand-drawn in code with walk/flap/squash
-  animation: hopping **slimes**, red-eyed **skeletons**, sine-weaving
-  **bats**, and horned **brutes** (the boss variant gets a crown, a glowing
-  core and a boss health bar). AI: wander until they see you (line-of-sight
-  check), then chase; contact attacks with player i-frames.
+- **Six monster types + elites**, all hand-drawn in code with
+  walk/flap/squash animation (see Systems). AI: wander until they see you
+  (line-of-sight check), then chase, kite, shoot or detonate by type.
 - **Combat feel** — directional sword swings with slash arcs, crits, damage
   numbers, hit-flash, knockback, death particle bursts, stamina cost.
 - **Loot & progression** — gold, gems, potions and hearts drop from monsters
@@ -88,15 +100,15 @@ mode if you like. Death ends the run; Enter starts a fresh dungeon.
   death → restart, plus a BFS check that spawn can always reach the stairs.
   **15/15 random-seed runs passed** after fixing one bug it caught (a chest
   next to the stairs used to swallow the `E` press; nearest interactable
-  now wins).
+  now wins). The v3 harness also asserts XP/boon choices, shrine purchases,
+  archer arrows, bomber detonation, elite drops, room-clear rewards and
+  hit-stop, plus BFS reachability of stairs and shrine on 15 seeds × 3
+  floors.
 
 ## Honest limitations
 
-- **No screenshots yet.** This build environment has no browser installed
-  and the Playwright/Chromium download was blocked (network denied), so
-  `screenshots/` is empty. Nothing was faked. The game was verified by
-  syntax check + simulated playthrough, **not** by eyeballing rendered
-  frames — first real-browser open is also the first visual QA pass.
+- Screenshots are real renders of the game's own drawing code executed
+  headlessly (node-canvas), unedited and uncomposited.
 - Desktop keyboard + mouse only; no touch controls.
 - No save/persistence between sessions; each load is a fresh run.
 - Balance (boss HP, damage, drop rates) was sanity-tuned on paper, not
@@ -106,19 +118,3 @@ mode if you like. Death ends the run; Enter starts a fresh dungeon.
   this mostly invisible).
 - Single difficulty, no settings menu, no gamepad.
 
-## What remains for a make.fun entry
-
-*(None of this was attempted — it needs Julian.)*
-
-1. **Open the game in a real browser** and eyeball it; tweak anything that
-   looks off.
-2. **Take 3 screenshots** (judging is by screenshots): the title screen, a
-   mid-combat frame near torches/a chest with loot on the floor, and the
-   boss fight with the boss bar + minimap visible. Save them into
-   `screenshots/`.
-3. **Create a GitHub repo** and push `game/index.html` (rename or keep as-is
-   per the bounty rules).
-4. **Enter the bounty** on make.fun — this needs the **$1 entry fee and a
-   Solana wallet**, which Julian doesn't have set up yet.
-5. Mind the deadline: **today, 2026-12-27, 20:00 CST** — re-verify the exact
-   rules/deadline on the bounty page before paying anything.
